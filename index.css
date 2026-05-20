@@ -1,0 +1,201 @@
+/* ==========================================
+   RESET & BASE STYLES
+   ========================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-box: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #0f172a; /* Sleek, dark slate background */
+    color: #f8fafc;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.main {
+    width: 100%;
+    max-width: 600px; /* Limits width on desktop for a neat container look */
+    background: #1e293b; /* Slightly lighter slate for the card container */
+    padding: 24px;
+    border-radius: 12px;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.3), 0 4px 6px -4px rgba(0, 0, 0, 0.3);
+}
+
+/* ==========================================
+   TYPOGRAPHY
+   ========================================== */
+#hd {
+    font-size: 1.4rem;
+    font-weight: 600;
+    color: #38bdf8; /* Bright accent cyan */
+    margin-bottom: 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+#hd:not(:first-child) {
+    margin-top: 32px; /* Adds space above the Data Table heading */
+}
+
+/* ==========================================
+   FORM STYLES
+   ========================================== */
+#frm {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+#frm p {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+label {
+    font-size: 0.9rem;
+    color: #94a3b8; /* Muted gray-blue for labels */
+    font-weight: 500;
+}
+
+input {
+    width: 100%;
+    padding: 10px 14px;
+    background-color: #0f172a;
+    border: 1px solid #334155;
+    border-radius: 6px;
+    color: #fff;
+    font-size: 1rem;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #38bdf8;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.15);
+}
+
+/* ==========================================
+   BUTTONS
+   ========================================== */
+button, .btn-edit, .btn-delete {
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s ease;
+}
+
+#btn {
+    width: 100%;
+    padding: 12px;
+    background: #38bdf8;
+    color: #0f172a;
+    border: none;
+    border-radius: 6px;
+    font-size: 1rem;
+    margin-top: 8px;
+}
+
+#btn:hover {
+    background: #0ea5e9;
+    transform: translateY(-1px);
+}
+
+#btn:active {
+    transform: translateY(0);
+}
+
+/* Inline actions styling (to use in your index.js later) */
+.btn-edit {
+    background: #eab308;
+    color: #1e293b;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.btn-edit:hover {
+    background: #ca8a04;
+}
+
+.btn-delete {
+    background: #ef4444;
+    color: white;
+    border: none;
+    padding: 6px 12px;
+    border-radius: 4px;
+}
+
+.btn-delete:hover {
+    background: #dc2626;
+}
+
+/* ==========================================
+   TABLE STYLES
+   ========================================== */
+/* Wrapping table to ensure it scrolls horizontally if it ever overflows tiny screens */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+    background-color: #0f172a;
+    border-radius: 8px;
+    overflow: hidden; /* Keeps borders rounded */
+    border: none; /* Overriding inline HTML border attributes */
+}
+
+th, td {
+    padding: 12px;
+    text-align: left;
+    border-bottom: 1px solid #334155;
+}
+
+th {
+    background-color: #1e293b;
+    color: #38bdf8;
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+td {
+    color: #cbd5e1;
+    font-size: 0.95rem;
+}
+
+tbody tr:hover {
+    background-color: rgba(51, 65, 85, 0.3); /* Soft row highlight */
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN (Mobile Friendly)
+   ========================================== */
+@media (max-width: 480px) {
+    body {
+        padding: 12px;
+    }
+    
+    .main {
+        padding: 16px;
+    }
+
+    th, td {
+        padding: 8px 6px;
+        font-size: 0.85rem;
+    }
+    
+    /* Makes buttons stack beautifully on tiny screens if space is tight */
+    .btn-edit, .btn-delete {
+        padding: 4px 8px;
+        font-size: 0.8rem;
+        display: block;
+        width: 100%;
+        text-align: center;
+        margin-bottom: 4px;
+    }
+}
